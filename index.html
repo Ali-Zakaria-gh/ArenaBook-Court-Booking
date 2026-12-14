@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ArenaBook - Premium Court Booking & Matching Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">
+          <!-- Ball Icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+            <path d="M2 12h20"></path>
+          </svg>
+        </div>
+        <span class="brand-name">ArenaBook</span>
+      </div>
+
+      <nav class="nav-menu">
+        <!-- Dynamic based on active role. Handled in app.js -->
+        <div id="nav-contextual-links">
+          <!-- Player Links -->
+          <div class="nav-group" id="nav-player-group">
+            <li class="nav-item active" data-target="view-player-courts">
+              <a class="nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line></svg>
+                <span>Browse Courts</span>
+              </a>
+            </li>
+            <li class="nav-item" data-target="view-player-matching">
+              <a class="nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                <span>Find Players</span>
+              </a>
+            </li>
+            <li class="nav-item" data-target="view-player-bookings">
+              <a class="nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                <span>My Bookings</span>
+              </a>
+            </li>
+          </div>
+          
+          <!-- Owner Links -->
+          <div class="nav-group" id="nav-owner-group" style="display: none;">
+            <li class="nav-item" data-target="view-owner-analytics">
+              <a class="nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                <span>Analytics</span>
+              </a>
+            </li>
+            <li class="nav-item" data-target="view-owner-bookings">
+              <a class="nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                <span>Manage Reservations</span>
+              </a>
+            </li>
+            <li class="nav-item" data-target="view-owner-listings">
+              <a class="nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                <span>Manage Courts</span>
+              </a>
+            </li>
+          </div>
+
+          <!-- Admin Links -->
+          <div class="nav-group" id="nav-admin-group" style="display: none;">
+            <li class="nav-item" data-target="view-admin-dashboard">
+              <a class="nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                <span>Control Center</span>
+              </a>
+            </li>
+            <li class="nav-item" data-target="view-admin-moderation">
+              <a class="nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                <span>Moderation</span>
+              </a>
+            </li>
+            <li class="nav-item" data-target="view-admin-financials">
+              <a class="nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                <span>Financial Flow</span>
+              </a>
+            </li>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Sidebar Footer User Card -->
+      <div class="user-card">
+        <div class="user-avatar" id="app-user-avatar">P</div>
+        <div class="user-info">
+          <span class="user-name" id="app-user-name">Guest Player</span>
+          <span class="user-status" id="app-user-role-label">Player Profile</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-wrapper">
+      
+      <!-- Top Action Bar & Role Switcher -->
+      <header class="header-bar">
+        <div class="welcome-msg">
+          <h2 id="dynamic-welcome-title">Find Your Court</h2>
+          <p id="dynamic-welcome-subtitle">Book high-quality sports arenas in seconds</p>
+        </div>
+
+        <div class="header-actions">
+          <!-- Premium Floating Role Switcher Widget -->
+          <div class="role-switcher-container" id="role-switcher" data-role="player">
+            <div class="role-slider"></div>
+            <button class="role-btn active" data-role="player">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+              Player
+            </button>
+            <button class="role-btn" data-role="owner">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+              Owner
+            </button>
+            <button class="role-btn" data-role="admin">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+              Admin
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- ============================================== -->
+      <!-- PLAYER / USER VIEWS -->
+      <!-- ============================================== -->
+
+      <!-- Tab 1: Browse Courts -->
+      <section id="view-player-courts" class="app-view active">
+        <!-- Search and filters -->
+        <div class="filter-row">
+          <div class="search-input-wrapper">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="court-search-input" placeholder="Search court names or locations...">
+          </div>
+          
+          <div class="filter-sports-pills" id="sports-filter-container">
+            <button class="sport-filter-btn active" data-sport="all">all sports</button>
+            <button class="sport-filter-btn" data-sport="football">football</button>
+            <button class="sport-filter-btn" data-sport="basketball">basketball</button>
+            <button class="sport-filter-btn" data-sport="tennis">tennis</button>
+            <button class="sport-filter-btn" data-sport="padel">padel</button>
+            <button class="sport-filter-btn" data-sport="volleyball">volleyball</button>
+          </div>
+        </div>
+
+        <!-- Court Grid -->
+        <div class="card-grid" id="courts-list-grid">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+
+      <!-- Tab 2: Find Players (Host / Join Matches) -->
+      <section id="view-player-matching" class="app-view">
+        <div class="matching-header">
+          <div>
+            <h3>Active Matching Boards</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Join existing groups or create your own player recruitment post.</p>
+          </div>
+          <button class="btn-primary" id="open-post-player-modal-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Host a Match
+          </button>
+        </div>
+
+        <div class="card-grid" id="matching-posts-grid">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+
+      <!-- Tab 3: My Bookings -->
+      <section id="view-player-bookings" class="app-view">
+        <div class="glass-card table-card">
+          <h3 style="margin-bottom: 1.5rem;">Your Booking History</h3>
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>Court Name</th>
+                <th>Sport</th>
+                <th>Date</th>
+                <th>Time Slot</th>
+                <th>Amount Paid</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="player-bookings-table-body">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- COURT OWNER VIEWS -->
+      <!-- ============================================== -->
+
+      <!-- Tab 1: Analytics -->
+      <section id="view-owner-analytics" class="app-view">
+        <!-- Analytics strip -->
+        <div class="analytics-summary-strip">
+          <div class="glass-card stat-card">
+            <div class="stat-content">
+              <span class="stat-value" id="owner-stat-revenue">$0</span>
+              <span class="stat-label">Total Revenue</span>
+            </div>
+            <div class="stat-icon-wrapper" style="border-color: rgba(16, 185, 129, 0.2); color: #10b981;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            </div>
+          </div>
+          
+          <div class="glass-card stat-card">
+            <div class="stat-content">
+              <span class="stat-value" id="owner-stat-hours">0h</span>
+              <span class="stat-label">Booked Hours</span>
+            </div>
+            <div class="stat-icon-wrapper" style="border-color: rgba(0, 242, 254, 0.2); color: var(--color-football);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+          </div>
+          
+          <div class="glass-card stat-card">
+            <div class="stat-content">
+              <span class="stat-value" id="owner-stat-days">0</span>
+              <span class="stat-label">Active Days</span>
+            </div>
+            <div class="stat-icon-wrapper" style="border-color: rgba(255, 106, 0, 0.2); color: var(--color-basketball);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </div>
+          </div>
+          
+          <div class="glass-card stat-card">
+            <div class="stat-content">
+              <span class="stat-value" id="owner-stat-occupancy">0%</span>
+              <span class="stat-label">Occupancy Rate</span>
+            </div>
+            <div class="stat-icon-wrapper" style="border-color: rgba(127, 0, 255, 0.2); color: var(--color-padel);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom SVG Chart Card -->
+        <div class="chart-card-wrapper">
+          <div class="glass-card">
+            <div class="chart-header">
+              <div>
+                <h4>Revenue Earnings Graph</h4>
+                <p style="font-size: 0.8rem; color: var(--text-muted)">Interactive flow metric visualizer</p>
+              </div>
+              <div class="chart-timeframe-toggles" id="chart-timeframe-toggles">
+                <button class="chart-toggle-btn" data-timeframe="daily">Daily</button>
+                <button class="chart-toggle-btn active" data-timeframe="weekly">Weekly</button>
+                <button class="chart-toggle-btn" data-timeframe="monthly">Monthly</button>
+                <button class="chart-toggle-btn" data-timeframe="yearly">Yearly</button>
+              </div>
+            </div>
+            
+            <div class="svg-chart-container" id="revenue-chart-container">
+              <!-- Dynamically populated SVG Chart -->
+            </div>
+          </div>
+
+          <div class="glass-card" style="display: flex; flex-direction: column; gap: 1rem;">
+            <h4>Occupancy by Sport</h4>
+            <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center; gap: 1rem;" id="sport-occupancy-progress-bars">
+              <!-- Progress bars populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Manage Reservations -->
+      <section id="view-owner-bookings" class="app-view">
+        <div class="matching-header">
+          <div>
+            <h3>Reservations Panel</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Review bookings, approve manual bookings, or cancel slot orders.</p>
+          </div>
+          <button class="btn-primary" id="open-manual-booking-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Manual Reservation
+          </button>
+        </div>
+
+        <div class="glass-card table-card">
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>Reservation ID</th>
+                <th>Court Name</th>
+                <th>Sport</th>
+                <th>Client Name</th>
+                <th>Date</th>
+                <th>Time Slot</th>
+                <th>Payment</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="owner-bookings-table-body">
+              <!-- Dynamic content -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab 3: Manage Courts (Listing Management) -->
+      <section id="view-owner-listings" class="app-view">
+        <div class="matching-header">
+          <div>
+            <h3>Court Inventory</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Add new courts, edit pricing structures, photos, or change amenities listings.</p>
+          </div>
+          <button class="btn-primary" id="open-add-court-modal-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Add New Court
+          </button>
+        </div>
+
+        <div class="card-grid" id="owner-courts-grid">
+          <!-- Dynamic court list with editing options -->
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- SUPER ADMIN VIEWS -->
+      <!-- ============================================== -->
+
+      <!-- Tab 1: Control Center Dashboard -->
+      <section id="view-admin-dashboard" class="app-view">
+        <div class="analytics-summary-strip">
+          <div class="glass-card stat-card">
+            <div class="stat-content">
+              <span class="stat-value" id="admin-stat-revenue">$0</span>
+              <span class="stat-label">Platform Gross</span>
+            </div>
+            <div class="stat-icon-wrapper" style="border-color: rgba(16, 185, 129, 0.2); color: #10b981;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            </div>
+          </div>
+          
+          <div class="glass-card stat-card">
+            <div class="stat-content">
+              <span class="stat-value" id="admin-stat-bookings">0</span>
+              <span class="stat-label">Total Bookings</span>
+            </div>
+            <div class="stat-icon-wrapper" style="border-color: rgba(0, 242, 254, 0.2); color: var(--color-football);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            </div>
+          </div>
+          
+          <div class="glass-card stat-card">
+            <div class="stat-content">
+              <span class="stat-value" id="admin-stat-courts">0</span>
+              <span class="stat-label">Registered Courts</span>
+            </div>
+            <div class="stat-icon-wrapper" style="border-color: rgba(225, 255, 0, 0.2); color: var(--color-tennis);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 0 0-10 10v1a10 10 0 0 0 10 10 10 10 0 0 0 10-10v-1a10 10 0 0 0-10-10z"></path></svg>
+            </div>
+          </div>
+
+          <div class="glass-card stat-card">
+            <div class="stat-content">
+              <span class="stat-value">12.5%</span>
+              <span class="stat-label">Platform Take Rate</span>
+            </div>
+            <div class="stat-icon-wrapper" style="border-color: rgba(127, 0, 255, 0.2); color: var(--color-padel);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="5" x2="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-card-wrapper">
+          <!-- Left side: Platform listings overview -->
+          <div class="glass-card table-card" style="grid-column: span 2;">
+            <h4 style="margin-bottom: 1rem;">Direct Platform Activity Logs</h4>
+            <div style="max-height: 300px; overflow-y: auto;">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th>Log Time</th>
+                    <th>Activity Type</th>
+                    <th>User</th>
+                    <th>Ref Entity</th>
+                    <th>Amount Impact</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-logs-table-body">
+                  <!-- Dynamically populated logs -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Admin Moderation -->
+      <section id="view-admin-moderation" class="app-view">
+        <!-- Moderation of court listings -->
+        <div class="glass-card table-card">
+          <h3 style="margin-bottom: 1.5rem;">Court Moderation Control</h3>
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>Court ID</th>
+                <th>Name</th>
+                <th>Sport</th>
+                <th>Location</th>
+                <th>Price/hr</th>
+                <th>Average Rating</th>
+                <th>Reviews</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-courts-table-body">
+              <!-- Courts moderation rows -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Moderation of users -->
+        <div class="glass-card table-card" style="margin-top: 1.5rem;">
+          <h3 style="margin-bottom: 1.5rem;">User Account Moderation</h3>
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Primary Role</th>
+                <th>Join Date</th>
+                <th>Account Status</th>
+                <th>Activity Score</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-users-table-body">
+              <!-- Users rows -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab 3: Financial Flows -->
+      <section id="view-admin-financials" class="app-view">
+        <div class="glass-card table-card">
+          <h3 style="margin-bottom: 1.5rem;">Master Financial Audit Flow</h3>
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>Transaction ID</th>
+                <th>Court</th>
+                <th>Customer</th>
+                <th>Gross Paid</th>
+                <th>Admin Share (12.5%)</th>
+                <th>Owner Net (87.5%)</th>
+                <th>Settlement Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="admin-financials-table-body">
+              <!-- Financial lines -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- MODALS AND DIALOG OVERLAYS -->
+  <!-- ============================================== -->
+
+  <!-- Modal 1: Court Details & Booking Selection -->
+  <div class="modal-overlay" id="modal-court-details">
+    <div class="modal-content">
+      <button class="close-modal-btn" onclick="closeModal('modal-court-details')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      
+      <div class="detail-grid">
+        <!-- Visual details & Reviews -->
+        <div class="detail-visuals">
+          <div class="detail-img-container">
+            <img id="detail-court-img" src="" alt="Court Image">
+            <div class="court-badge" id="detail-court-sport-badge">Football</div>
+          </div>
+          
+          <div class="detail-info">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <h3 id="detail-court-name">Court Name</h3>
+              <div class="court-rating" id="detail-court-rating-label">
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                <span>4.8</span>
+              </div>
+            </div>
+            <div class="court-location" id="detail-court-location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span>Downtown</span>
+            </div>
+            <p class="detail-desc" id="detail-court-desc">Description text...</p>
+            
+            <div class="court-amenities-pills" id="detail-court-amenities">
+              <!-- Pills -->
+            </div>
+          </div>
+
+          <hr style="border: 0; border-top: 1px solid var(--panel-border); margin: 0.5rem 0;">
+
+          <!-- Reviews Grid -->
+          <div class="reviews-section">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <h4>Reviews & Feedback</h4>
+              <button class="btn-accent" style="padding: 0.35rem 0.75rem; font-size: 0.75rem;" id="open-add-review-btn">Write Review</button>
+            </div>
+            <div id="detail-court-reviews-list" style="max-height: 140px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; padding-right: 0.25rem;">
+              <!-- Review items -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Hourly Scheduler -->
+        <div class="booking-form-panel">
+          <h4>Select Slot & Duration</h4>
+          
+          <div class="form-group">
+            <label class="form-label">Select Date</label>
+            <input type="date" class="form-control" id="booking-date-picker">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Available Slots</label>
+            <div class="slots-container" id="booking-slots-grid">
+              <!-- Slots dynamically created -->
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Duration (Hours)</label>
+            <select class="form-control" id="booking-duration-select">
+              <option value="1">1 Hour</option>
+              <option value="2">2 Hours</option>
+              <option value="3">3 Hours</option>
+            </select>
+          </div>
+
+          <div class="price-summary-box">
+            <div style="display: flex; flex-direction: column;">
+              <span class="form-label" style="margin-bottom: 0;">Total Amount</span>
+              <span style="font-size: 0.75rem; color: var(--text-muted);">Includes mock transaction tax</span>
+            </div>
+            <span class="summary-total" id="booking-summary-total">$0</span>
+          </div>
+
+          <button class="btn-primary" style="width: 100%;" id="checkout-booking-btn">
+            Proceed to Checkout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Premium Payment Checkout Process -->
+  <div class="modal-overlay" id="modal-payment">
+    <div class="modal-content" style="max-width: 450px; padding: 2rem;">
+      <button class="close-modal-btn" onclick="closeModal('modal-payment')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+
+      <div id="payment-step-form" style="display: flex; flex-direction: column; gap: 1.5rem;">
+        <h3 style="text-align: center;">Secure Gateway Checkout</h3>
+        
+        <!-- Animated card visual -->
+        <div class="payment-card-visual">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div class="card-chip"></div>
+            <!-- Visa Logo SVGs -->
+            <svg viewBox="0 0 48 48" style="width: 48px; height: 32px;"><path fill="#FF9900" d="M34 24c0-3.5 2.1-6.5 5.2-7.8l-1-.2C34.7 16 32 19.7 32 24c0 4.3 2.7 8 6.2 8l1-.2C36.1 30.5 34 27.5 34 24z"></path><path fill="#FF3300" d="M22 24c0-4.3-2.7-8-6.2-8l-1 .2c2.1 1.3 4.2 4.3 4.2 7.8s-2.1 6.5-4.2 7.8l1 .2c3.5 0 6.2-3.7 6.2-8z"></path><path fill="#ffcc00" d="M38.2 16.2c-2.1-1.3-4.2-2.2-6.2-2.2-3.5 0-6.2 3.7-6.2 8s2.7 8 6.2 8c2 0 4.1-.9 6.2-2.2L39 28c-2 1.3-4.1 2-6.2 2-3.5 0-6.2-3.7-6.2-8s2.7-8 6.2-8c2.1 0 4.2.7 6.2 2l-1 1.2z"></path></svg>
+          </div>
+          <div class="card-number-lbl">•••• •••• •••• 1290</div>
+          <div class="card-expiry-row">
+            <span>HOLDER NAME</span>
+            <span>08/29</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Cardholder Name</label>
+          <input type="text" class="form-control" placeholder="Ahmad Al-Ghamdi" id="pay-card-name" value="Ahmad Al-Ghamdi">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Card Number</label>
+          <input type="text" class="form-control" placeholder="4000 1234 5678 1290" id="pay-card-num" value="4000 1234 5678 1290">
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">Expiry Date</label>
+            <input type="text" class="form-control" placeholder="MM/YY" id="pay-card-expiry" value="08/29">
+          </div>
+          <div class="form-group">
+            <label class="form-label">CVV</label>
+            <input type="password" class="form-control" placeholder="•••" id="pay-card-cvv" value="123">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Promo Code</label>
+          <div style="display: flex; gap: 0.5rem;">
+            <input type="text" class="form-control" placeholder="ARENA50" id="pay-promo-input">
+            <button class="btn-accent" style="padding: 0.5rem 1rem;" id="apply-promo-btn">Apply</button>
+          </div>
+        </div>
+
+        <button class="btn-primary" style="width: 100%;" id="pay-now-btn">
+          Pay & Confirm Booking
+        </button>
+      </div>
+
+      <!-- Success Screen -->
+      <div id="payment-success-screen" class="success-screen" style="display: none;">
+        <div class="success-icon-ring">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </div>
+        <div>
+          <h3>Transaction Approved!</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;" id="success-booking-id-label">Booking ID: B1042</p>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.85rem;">Your reservation has been confirmed. A receipt and booking details have been registered to your profile.</p>
+        <button class="btn-primary" style="width: 100%;" onclick="closeModal('modal-payment')">Return to Dashboard</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Find a Player Posting Form -->
+  <div class="modal-overlay" id="modal-post-player">
+    <div class="modal-content" style="max-width: 500px; padding: 2rem;">
+      <button class="close-modal-btn" onclick="closeModal('modal-post-player')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+
+      <h3>Recruit Players Form</h3>
+      <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem;">Booked a court but short on teammates? Post it here so solo players can join you.</p>
+
+      <form id="post-player-form" style="display: flex; flex-direction: column; gap: 1.25rem;">
+        <div class="form-group">
+          <label class="form-label">Host Name</label>
+          <input type="text" class="form-control" id="post-player-hostname" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Select Your Booked Court</label>
+          <select class="form-control" id="post-player-court-select" required>
+            <!-- Prepopulated -->
+          </select>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">Booking Date</label>
+            <input type="date" class="form-control" id="post-player-date" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Time Slot</label>
+            <select class="form-control" id="post-player-timeslot" required>
+              <option value="16:00 - 17:00">16:00 - 17:00</option>
+              <option value="18:00 - 19:00" selected>18:00 - 19:00</option>
+              <option value="20:00 - 21:00">20:00 - 21:00</option>
+              <option value="21:00 - 22:00">21:00 - 22:00</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Missing Players Count</label>
+          <input type="number" class="form-control" min="1" max="10" value="2" id="post-player-missing-count" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Target Positions Needed (Comma separated)</label>
+          <input type="text" class="form-control" placeholder="Goalkeeper, Defender, Striker" id="post-player-positions" required>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 0.5rem;">Publish Board Request</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 4: Write Review Modal -->
+  <div class="modal-overlay" id="modal-add-review">
+    <div class="modal-content" style="max-width: 450px; padding: 2rem;">
+      <button class="close-modal-btn" onclick="closeModal('modal-add-review')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+
+      <h3>Write a Review</h3>
+      <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem;" id="review-court-title-lbl">Rate your experience at Camp Nou</p>
+
+      <form id="add-review-form" style="display: flex; flex-direction: column; gap: 1.25rem;">
+        <input type="hidden" id="review-court-id">
+        
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input type="text" class="form-control" id="review-username" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Rating</label>
+          <div class="stars-selector" id="stars-selector-container">
+            <button type="button" class="star-select-btn active" data-rating="1">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </button>
+            <button type="button" class="star-select-btn active" data-rating="2">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </button>
+            <button type="button" class="star-select-btn active" data-rating="3">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </button>
+            <button type="button" class="star-select-btn active" data-rating="4">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </button>
+            <button type="button" class="star-select-btn" data-rating="5">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Review Comment</label>
+          <textarea class="form-control" rows="3" placeholder="Share your experience (amenities, condition, lighting)..." id="review-comment" required></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%;">Submit Review</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 5: Manual Booking (For Court Owners / Admin) -->
+  <div class="modal-overlay" id="modal-manual-booking">
+    <div class="modal-content" style="max-width: 500px; padding: 2rem;">
+      <button class="close-modal-btn" onclick="closeModal('modal-manual-booking')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+
+      <h3>Offline Manual Reservation</h3>
+      <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem;">Manually schedule a booking slot for phone-in or walk-in customers.</p>
+
+      <form id="manual-booking-form" style="display: flex; flex-direction: column; gap: 1.25rem;">
+        <div class="form-group">
+          <label class="form-label">Client Full Name</label>
+          <input type="text" class="form-control" placeholder="Walk-in Customer" id="manual-client-name" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Select Court</label>
+          <select class="form-control" id="manual-court-select" required>
+            <!-- Prepopulated -->
+          </select>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">Date</label>
+            <input type="date" class="form-control" id="manual-booking-date" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Time Slot</label>
+            <select class="form-control" id="manual-booking-timeslot" required>
+              <option value="09:00 - 10:00">09:00 - 10:00</option>
+              <option value="10:00 - 11:00">10:00 - 11:00</option>
+              <option value="14:00 - 15:00">14:00 - 15:00</option>
+              <option value="16:00 - 17:00">16:00 - 17:00</option>
+              <option value="18:00 - 19:00">18:00 - 19:00</option>
+              <option value="20:00 - 21:00">20:00 - 21:00</option>
+              <option value="21:00 - 22:00">21:00 - 22:00</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">Duration (Hours)</label>
+            <input type="number" class="form-control" min="1" max="5" value="1" id="manual-booking-duration" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Override Price Paid ($)</label>
+            <input type="number" class="form-control" id="manual-booking-price" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 0.5rem;">Confirm Manual Slot</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 6: Court Creator / Editor (B2B & Admin) -->
+  <div class="modal-overlay" id="modal-court-form">
+    <div class="modal-content" style="max-width: 550px; padding: 2rem;">
+      <button class="close-modal-btn" onclick="closeModal('modal-court-form')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+
+      <h3 id="court-form-title">Add New Court Listing</h3>
+      <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem;">Publish or update court specifications, pricing rate, and available amenities.</p>
+
+      <form id="court-listing-form" style="display: flex; flex-direction: column; gap: 1.25rem;">
+        <input type="hidden" id="edit-court-id">
+        
+        <div class="form-group">
+          <label class="form-label">Court Name</label>
+          <input type="text" class="form-control" placeholder="e.g. Anfield Turf" id="court-form-name" required>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">Sport Type</label>
+            <select class="form-control" id="court-form-sport" required>
+              <option value="football">Football</option>
+              <option value="basketball">Basketball</option>
+              <option value="tennis">Tennis</option>
+              <option value="padel">Padel</option>
+              <option value="volleyball">Volleyball</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Price per Hour ($)</label>
+            <input type="number" class="form-control" min="5" max="300" id="court-form-price" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Location Address</label>
+          <input type="text" class="form-control" placeholder="e.g. Sports Valley, Ring Road" id="court-form-location" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Select Cover Image</label>
+          <select class="form-control" id="court-form-image">
+            <option value="assets/football.png">Football Court Cover</option>
+            <option value="assets/basketball.png">Basketball Court Cover</option>
+            <option value="assets/tennis.png">Tennis Court Cover</option>
+            <option value="assets/padel.png">Padel Court Cover</option>
+            <option value="assets/volleyball.png">Volleyball Court Cover</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea class="form-control" rows="2" placeholder="Describe court dimensions, flooring type, restrictions..." id="court-form-description" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Select Amenities</label>
+          <div class="amenities-selector-grid" id="court-form-amenities-grid">
+            <label class="amenity-checkbox-label">
+              <input type="checkbox" value="Showers" checked> Showers
+            </label>
+            <label class="amenity-checkbox-label">
+              <input type="checkbox" value="Locker Rooms" checked> Locker Rooms
+            </label>
+            <label class="amenity-checkbox-label">
+              <input type="checkbox" value="AC" checked> AC
+            </label>
+            <label class="amenity-checkbox-label">
+              <input type="checkbox" value="Free Parking" checked> Parking
+            </label>
+            <label class="amenity-checkbox-label">
+              <input type="checkbox" value="Equipment Rental"> Rentals
+            </label>
+            <label class="amenity-checkbox-label">
+              <input type="checkbox" value="Night Lights" checked> Lights
+            </label>
+            <label class="amenity-checkbox-label">
+              <input type="checkbox" value="Cafe"> Cafe
+            </label>
+            <label class="amenity-checkbox-label">
+              <input type="checkbox" value="Scoreboard"> Scoreboard
+            </label>
+            <label class="amenity-checkbox-label">
+              <input type="checkbox" value="Water Station" checked> Water
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 0.5rem;" id="court-form-submit-btn">Save Listing</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notification Toast Widget -->
+  <div class="notification-toast" id="app-notification-toast">
+    <div class="toast-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+    </div>
+    <span class="toast-msg" id="app-notification-msg">New Booking Completed!</span>
+  </div>
+
+  <!-- Application Controller Scripts -->
+  <script src="state.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
